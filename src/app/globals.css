@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --surface-0: #12141c;
+  --surface-1: #1a1d28;
+  --surface-2: #232736;
+  --surface-3: #2e3347;
+  --outline: #0a0b10;
+  --ink: #0a0b10;
+  --bone: #f5f2ea;
+  --text-primary: #ece9e1;
+  --text-muted: #a4a8b5;
+  --accent: #8f97a3;
+  --accent-light: #a7aeb8;
+  --accent-dark: #6d7480;
+  --accent-text: #0a0b10;
+  --world-red: #787878;
+  --world-orange: #8a8a8a;
+  --world-yellow: #a3a3a3;
+  --world-green: #858585;
+  --world-blue: #6e6e6e;
+  --world-purple: #727272;
+  --world-pink: #898989;
+  --world-brown: #6f6f6f;
+  --world-grey: #8f97a3;
+  --world-white: #d4d4d4;
+  --world-black: #262626;
+}
+
+body {
+  background-color: var(--surface-0);
+  color: var(--text-primary);
+  font-family: var(--font-body), sans-serif;
+  text-align: left;
+}
+
+.chamfer-panel {
+  clip-path: polygon(
+    10px 0%,
+    calc(100% - 10px) 0%,
+    100% 10px,
+    100% calc(100% - 10px),
+    calc(100% - 10px) 100%,
+    10px 100%,
+    0% calc(100% - 10px),
+    0% 10px
+  );
+}
+
+.playfield-grid {
+  background-image:
+    linear-gradient(to right, rgba(236, 233, 225, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(236, 233, 225, 0.03) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* SVG tokens are tabbable; give them an unmistakable keyboard focus ring. */
+svg [role="button"]:focus-visible,
+svg [role="tab"]:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+[data-reduced-motion="true"] *,
+[data-reduced-motion="true"] *::before,
+[data-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}

@@ -1,0 +1,16 @@
+# Chromatic — Product Roadmap
+
+## Product Vision
+Transform Chromatic into a local-first, university-grade interactive graph theory learning environment uniting a discovery-first 66-level curriculum, an open Graph Playground, a step-by-step Algorithm Laboratory, and a structured Discovery Reference with spaced revision.
+
+## Prioritized Roadmap & Status
+
+| Priority | Vertical Slice | Key Requirements & Acceptance Criteria | Risks & Dependencies | Status |
+|---|---|---|---|---|
+| P1 | Core Audit & Stabilization (v1.1) | Fix Ledger input sync, strict ESLint unused imports, `black-6` initial tool, mobile overlay overflow, keyboard edge navigation, and Ore's condition in `brown-4`. | Low risk; verified via `check:slop` and static scans. | **Completed** |
+| P2 | Interactive Playback, Residual Overlay & Matrices (v1.1) | Real `AlgorithmStep[]` playback (`orange-6`, `green-6`, `pink-3`, `brown-5`, `black-4`), live residual back-edge overlay (`blue-2`, `blue-3`), Bellman-Ford / Floyd-Warshall / Hungarian interactive matrices, and skippable first-time Control Tutorial. | Low risk; all backed by pure `src/lib/graph` traces. | **Completed** |
+| P3 | Chromatic Graph Playground (`/playground`) | Independent graph builder (vertices, edges, weights/capacities, directed toggle, drag, layouts, undo/redo/reset), live mathematical property inspector, verified sample graphs, and strict JSON export/import. Must never mutate curriculum progress. | Medium complexity; requires strict JSON validation to prevent malformed imports from crashing SVG rendering. | **Completed (Code)** |
+| P4 | Chromatic Algorithm Laboratory (`/lab`) | Execute 15 pure library algorithms step-by-step with Play/Pause/Prev/Next/Reset/Speed, per-step mathematical explanation, theoretical time/space complexity & assumptions panel, and side-by-side comparison on identical graphs (BFS vs DFS, Dijkstra vs A*, Prim vs Kruskal, Greedy Coloring orders). | Medium complexity; keep all algorithm logic in `src/lib/graph` and `src/lib/lab` free of React/DOM. | **Completed (Code)** |
+| P5 | Enriched Discovery Reference, Misconceptions & Revision Queue | Classify all 66 Discovery Cards by concept type (Definition / Theorem / Algorithm / Heuristic / Complexity), add real-world applications & common misconceptions, add Collection search & world/type filters, and add mistake+time-based spaced revision queue surfaced on Home (`/`). | Low risk; extend Zustand schema cleanly with backward-compatible v1 migration. | **Completed (Code)** |
+| P6 | Live Runtime Verification | Execute `npm run lint`, `npm run typecheck`, `npm run test`, `npm run build`, and viewport checks at 360px, 390px, 768px, 1024px, and 1280px. | **Completed (2026-11-30)**. Full gate green; 129 tests; production build 86 static pages; browser verification at all five widths in Chrome; end-to-end `red-1` main + challenge workflow and progress persistence verified. A committed Playwright suite remains optional. See `docs/chromatic-v2-completion-report.md`. | **Completed** |
+| P7 | Future Expansion (v2.1+) | Optional advanced curriculum modules (network reliability, spectral intuition, approximation ratios) and direct augmenting-path click mode in flow levels. | Deferred until new content is requested. | **Not Started** |
