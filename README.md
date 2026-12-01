@@ -103,6 +103,16 @@ npm run build
 
 The final audit also exercised every route in a real Chrome session, solved `red-1` plus its challenge end-to-end, verified progress persistence across reloads, checked 360 px mobile layouts, and confirmed 404 responses for unknown level/world URLs. See `docs/chromatic-v2-completion-report.md`.
 
+## In development
+
+`src/content/quest/` and `src/lib/quest/` contain an early, unwired build of a
+second game mode — a four-chapter university graph-theory exam-prep campaign
+("Graph Theory: The Final Quest") with its own engine, grading, and
+`localStorage` progress store. It is not linked from any route yet and is
+intentionally excluded from `tsc`/`npm run build` via `tsconfig.json` until
+its content (chapters, bosses, final exam) is complete. See
+`docs/content-authoring.md` for the content contract.
+
 ## Known limitations
 
 - The only `npm audit` production findings are transitive `postcss` advisories inside Next.js 15; the offered fix is a breaking upgrade to Next.js 16. The app does not process untrusted CSS, so this is documented rather than force-upgraded.
